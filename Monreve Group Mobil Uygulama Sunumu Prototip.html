@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monreve Group Club – Clickable Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --purple:#6A558E;
+      --navy:#040B11;
+      --cream:#FAF7F2;
+      --gold:#C9A86A;
+      --muted:#7A7580;
+      --line:#E8E2D8;
+      --shadow:0 16px 40px rgba(4,11,17,.12);
+      --radius:24px;
+      --silver-bg-1:#8C93A3;
+      --silver-bg-2:#5E687D;
+      --gold-bg-1:#E0B045;
+      --gold-bg-2:#D29610;
+      --platinum-bg-1:#466AAB;
+      --platinum-bg-2:#1D407D;
+      --diamond-bg-1:#8043CA;
+      --diamond-bg-2:#4A1687;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#161B2A 0%, #3E315A 55%, #6A558E 100%);color:var(--navy)}
+    body{display:flex;align-items:center;justify-content:center;padding:24px}
+    .device{
+      width:390px;height:844px;background:var(--cream);border-radius:44px;overflow:hidden;position:relative;
+      box-shadow:0 0 0 10px #090909,0 0 0 12px #2c2c2c,0 30px 70px rgba(0,0,0,.45);
+    }
+    .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:28px;background:#0a0a0a;border-radius:20px;z-index:30}
+    .statusbar{position:absolute;top:0;left:0;right:0;height:48px;padding:14px 28px 0;display:flex;align-items:flex-start;justify-content:space-between;font-weight:700;font-size:13px;color:#fff;z-index:20;pointer-events:none}
+    .screen{position:absolute;inset:0;display:none;background:var(--cream)}
+    .screen.active{display:block}
+    .scroll{height:100%;overflow:auto;padding-bottom:104px}
+    .scroll::-webkit-scrollbar{display:none}
+    .appbar{padding:58px 22px 20px;color:#fff;position:relative}
+    .brandhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .logo{display:flex;align-items:center;gap:10px;font-family:"Cormorant Garamond",serif;letter-spacing:2px;text-transform:uppercase;font-size:18px;font-weight:700}
+    .moon{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.35);position:relative}
+    .moon:after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:currentColor;opacity:.35;right:-2px;top:3px}
+    .hero{padding:58px 22px 32px;background:radial-gradient(circle at 90% 12%, rgba(201,168,106,.42), transparent 22%),linear-gradient(160deg,#6A558E 0%, #3F305D 60%, #2D2547 100%);color:#fff;border-bottom-left-radius:32px;border-bottom-right-radius:32px}
+    .eyebrow{font-family:"Cormorant Garamond",serif;font-size:18px;font-style:italic;color:#E6D9BC}
+    h1{margin:8px 0 10px;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:38px;line-height:1.02;max-width:280px}
+    .pill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(201,168,106,.65);padding:7px 12px;border-radius:999px;color:#F1DEB5;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+    .points-card{margin-top:24px;background:#fff;color:var(--navy);border:1px solid rgba(201,168,106,.5);border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+    .points-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.6px;font-weight:800}
+    .points-value{margin-top:10px;font-family:"Cormorant Garamond",serif;font-size:46px;font-weight:700;line-height:1}
+    .points-value span{font-size:24px;color:var(--gold)}
+    .progress{margin-top:14px;height:6px;background:#ECE6DB;border-radius:999px;overflow:hidden}
+    .progress i{display:block;height:100%;width:46%;background:linear-gradient(90deg,var(--purple),var(--gold));border-radius:999px}
+    .content{padding:22px}
+    .section{margin-bottom:28px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .section-title{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:700}
+    .link{font-size:11px;font-weight:800;color:var(--purple);text-transform:uppercase;letter-spacing:1.6px;cursor:pointer}
+    .cta{background:linear-gradient(135deg,#fff,#F3EEF8);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 10px 24px rgba(4,11,17,.05);cursor:pointer}
+    .cta strong{font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.05;font-weight:700}
+    .cta strong span{color:var(--gold)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .tile{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 8px;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;cursor:pointer}
+    .tile .icon{font-size:20px;color:var(--purple)}
+    .tile .name{font-size:10px;font-weight:700;line-height:1.2}
+    .feature-card{padding:24px;border-radius:26px;color:#fff;background:radial-gradient(circle at 85% 18%, rgba(201,168,106,.3), transparent 24%),linear-gradient(145deg,#111829 0%, #302248 58%, #6A558E 100%);cursor:pointer}
+    .feature-card .ribbon{display:inline-block;background:var(--gold);color:var(--navy);padding:6px 10px;border-radius:999px;font-size:9px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:26px}
+    .feature-card h2{margin:0 0 10px;font-family:"Cormorant Garamond",serif;font-size:38px;line-height:.96}
+    .feature-card p{margin:0;max-width:260px;font-size:13px;line-height:1.6;color:rgba(255,255,255,.78)}
+    .carousel{display:flex;gap:12px;overflow:auto;padding-bottom:4px}
+    .carousel::-webkit-scrollbar{display:none}
+    .promo{min-width:268px;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 10px 24px rgba(4,11,17,.05);cursor:pointer}
+    .promo-top{height:126px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:linear-gradient(135deg,#6A558E,#040B11)}
+    .promo-top.alt{background:linear-gradient(135deg,#2B2040,#8C63B6)}
+    .promo-top span{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:.95}
+    .promo-body{padding:16px}
+    .promo-tag{font-size:10px;font-weight:800;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+    .promo-body h3{margin:0 0 6px;font-family:"Cormorant Garamond",serif;font-size:22px}
+    .promo-body p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+    .bottom-nav{position:absolute;left:0;right:0;bottom:0;height:88px;background:rgba(250,247,242,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-around;padding:10px 8px 0;z-index:25}
+    .bottom-nav button{flex:1;background:none;border:0;color:#978E9D;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+    .bottom-nav button.active{color:var(--purple)}
+    .bottom-nav .center-gap{width:70px;flex:0 0 70px}
+    .qr-btn{position:absolute;left:50%;transform:translateX(-50%);bottom:46px;width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#6A558E,#040B11);border:4px solid var(--cream);color:#F3E7C9;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 24px rgba(4,11,17,.28);z-index:30;cursor:pointer}
+    .header-simple{position:sticky;top:0;padding:58px 18px 14px;background:var(--cream);display:flex;align-items:center;justify-content:space-between;z-index:10;border-bottom:1px solid #F0EBE2}
+    .header-simple.scenic{border-bottom:none;padding-bottom:10px}
+    .back{width:38px;height:38px;border:0;background:none;font-size:28px;color:inherit;cursor:pointer}
+    .title-center{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700;text-align:center;flex:1}
+    .ghost{width:38px;height:38px}
+
+    /* Tiers screen */
+    #tiersScreen{background:var(--cream)}
+    .tiers-wrap{min-height:100%;transition:background .25s ease}
+    .tiers-hero{padding-bottom:18px;color:#fff;transition:background .25s ease}
+    .segmented{display:flex;gap:34px;overflow:auto;padding:0 20px 0 20px;white-space:nowrap}
+    .segmented::-webkit-scrollbar{display:none}
+    .segment{border:0;background:none;padding:12px 0 14px;font-size:18px;font-weight:700;color:rgba(255,255,255,.66);border-bottom:3px solid transparent;cursor:pointer}
+    .segment.active{color:#fff;border-bottom-color:#fff}
+    .tier-panel{padding:18px 0 0}
+    .tier-card{margin:0 14px;background:rgba(255,255,255,.08);border-radius:28px;padding:22px 18px 22px;position:relative;overflow:hidden;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+    .tier-card:before{content:"";position:absolute;left:-10%;right:-10%;bottom:22%;height:120px;background:rgba(255,255,255,.08);border-radius:50% 50% 0 0/100% 100% 0 0}
+    .tier-card-top,.tier-card-bottom{position:relative;z-index:1;display:flex;justify-content:space-between}
+    .tier-card-top{align-items:flex-start;gap:16px}
+    .badge-hex{width:72px;height:72px;flex:0 0 auto;clip-path:polygon(25% 6%,75% 6%,100% 50%,75% 94%,25% 94%,0% 50%);background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:26px}
+    .tier-info h3{margin:6px 0 6px;font-size:28px;font-weight:800;line-height:1.05}
+    .tier-info p{margin:0;font-size:14px;line-height:1.4;font-weight:700;color:rgba(255,255,255,.95)}
+    .tier-card-bottom{margin-top:64px;align-items:flex-end}
+    .member{font-size:12px;font-weight:800;line-height:1.5;letter-spacing:.3px;text-transform:uppercase}
+    .member .id{font-size:15px;display:block;margin-top:4px}
+    .mini-logo{font-family:"Cormorant Garamond",serif;text-align:right;line-height:.95}
+    .mini-logo .line1{font-size:30px;font-weight:500}
+    .mini-logo .line2{font-size:26px;font-style:italic;opacity:.95}
+    .benefit-list{background:var(--cream);padding:24px 18px 18px}
+    .benefit-item{display:flex;gap:16px;padding:18px 4px;border-bottom:1px solid #E6E1D8}
+    .benefit-icon{width:46px;height:46px;border-radius:50%;border:2px solid rgba(106,85,142,.2);display:flex;align-items:center;justify-content:center;color:var(--purple);font-size:22px;flex:0 0 auto}
+    .benefit-text h4{margin:0 0 8px;font-size:17px;line-height:1.3}
+    .benefit-text p{margin:0;color:#626F84;font-size:15px;line-height:1.55}
+
+    .theme-silver .tiers-hero{background:linear-gradient(180deg,var(--silver-bg-1) 0%, var(--silver-bg-2) 100%)}
+    .theme-gold .tiers-hero{background:linear-gradient(180deg,var(--gold-bg-1) 0%, var(--gold-bg-2) 100%)}
+    .theme-platinum .tiers-hero{background:linear-gradient(180deg,var(--platinum-bg-1) 0%, var(--platinum-bg-2) 100%)}
+    .theme-diamond .tiers-hero{background:linear-gradient(180deg,var(--diamond-bg-1) 0%, var(--diamond-bg-2) 100%)}
+
+    /* generic list screen */
+    .filters{display:flex;gap:8px;overflow:auto;padding:16px 20px 0}
+    .filters::-webkit-scrollbar{display:none}
+    .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1.3px;white-space:nowrap}
+    .list{padding:18px 20px 26px;display:flex;flex-direction:column;gap:12px}
+    .list-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;gap:14px;cursor:pointer}
+    .list-card.featured{color:#fff;background:linear-gradient(145deg,#111829 0%, #302248 58%, #6A558E 100%);border:none}
+    .list-ico{width:44px;height:44px;border-radius:14px;background:#F0ECF5;color:var(--purple);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+    .list-card.featured .list-ico{background:rgba(201,168,106,.18);color:#EBCB8A}
+    .list-card h3{margin:0 0 4px;font-family:"Cormorant Garamond",serif;font-size:24px}
+    .list-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+    .list-card.featured p{color:rgba(255,255,255,.75)}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+    .tags span{padding:4px 8px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--line);color:var(--muted)}
+    .list-card.featured .tags span{border-color:rgba(255,255,255,.18);color:#F5E2B4}
+
+    /* profile */
+    .profile-top{padding:58px 22px 30px;background:linear-gradient(180deg,#6A558E 0%, #33264C 100%);color:#fff}
+    .avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#E7D4A6,#C9A86A);display:flex;align-items:center;justify-content:center;color:#040B11;font-weight:800;font-family:"Cormorant Garamond",serif;font-size:24px}
+    .row{display:flex;gap:14px;align-items:center}
+    .profile-name{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700}
+    .profile-sub{font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#F2DEB2}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.16);border-radius:18px;overflow:hidden;margin-top:22px}
+    .stat{padding:16px;background:rgba(4,11,17,.16)}
+    .stat small{display:block;color:#F2DEB2;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px}
+    .stat strong{display:block;margin-top:4px;font-size:21px;font-family:"Cormorant Garamond",serif}
+    .menu{padding:20px}
+    .menu-item{padding:16px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+    .menu-item + .menu-item{border-top:none}
+    .menu-item:first-child{border-radius:20px 20px 0 0}
+    .menu-item:last-child{border-radius:0 0 20px 20px}
+
+    /* details / qr */
+    .qr-screen{background:linear-gradient(180deg,#6A558E,#040B11);color:#fff;text-align:center}
+    .qr-body{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 30px 110px}
+    .qr-box{width:228px;height:228px;border-radius:26px;background:#fff;padding:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(201,168,106,.28)}
+    .qr-grid{width:176px;height:176px;background:
+      linear-gradient(90deg,#040B11 16px,transparent 16px) 0 0/44px 44px,
+      linear-gradient(#040B11 16px,transparent 16px) 0 0/44px 44px,
+      linear-gradient(90deg,transparent 28px,#040B11 28px 44px) 0 0/44px 44px,
+      linear-gradient(transparent 28px,#040B11 28px 44px) 0 0/44px 44px;
+      border:12px solid #040B11;
+    }
+    .close-btn{position:absolute;top:56px;right:20px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#fff;font-size:26px;cursor:pointer}
+    .detail-box{padding:20px}
+    .detail-hero{padding:24px;border-radius:26px;background:linear-gradient(145deg,#111829 0%, #302248 58%, #6A558E 100%);color:#fff}
+    .detail-hero h2{margin:20px 0 10px;font-family:"Cormorant Garamond",serif;font-size:36px;line-height:1}
+    .detail-hero p{margin:0 0 18px;color:rgba(255,255,255,.78);font-size:14px;line-height:1.6}
+    .primary{border:0;border-radius:999px;padding:13px 20px;background:var(--purple);color:#fff;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;cursor:pointer}
+    .note{margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--muted);font-size:13px;line-height:1.6}
+    .toast{position:absolute;left:20px;right:20px;bottom:102px;padding:14px 16px;background:#111827;color:#fff;border-radius:18px;text-align:center;font-size:13px;transform:translateY(14px);opacity:0;transition:.24s;z-index:40;pointer-events:none;box-shadow:var(--shadow)}
+    .toast.show{opacity:1;transform:none}
+    @media (max-width: 460px){
+      body{padding:0;background:var(--cream)}
+      .device{width:100vw;height:100vh;border-radius:0;box-shadow:none}
+      .notch{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="device">
+    <div class="notch"></div>
+    <div class="toast" id="toast">Örnek etkileşim.</div>
+
+    <section class="screen active" id="homeScreen">
+      <div class="statusbar"><span>08:59</span><span>LTE&nbsp;&nbsp;98</span></div>
+      <div class="scroll">
+        <div class="hero">
+          <div class="brandhead">
+            <div class="logo"><span class="moon"></span>Monreve</div>
+            <button class="back" style="color:#fff;font-size:20px">⌁</button>
+          </div>
+          <div class="eyebrow">Monreve Group Club</div>
+          <h1>Deneyimlerinize eşlik eden ayrıcalık dünyası.</h1>
+          <div class="pill">◆ Gold Üye</div>
+          <div class="points-card">
+            <div class="points-label">Kullanılabilir puan</div>
+            <div class="points-value">24.500 <span>Puan</span></div>
+            <div class="progress"><i></i></div>
+            <div class="points-label" style="margin-top:10px">Platinum seviyesine ilerleme</div>
+          </div>
+        </div>
+
+        <div class="content">
+          <div class="section">
+            <div class="cta" onclick="go('tiersScreen')">
+              <strong>Silver’dan <span>Diamond</span>’a uzanan ayrıcalıkları keşfet</strong>
+              <span style="font-size:22px;color:var(--purple)">→</span>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <div class="section-title">12 Marka</div>
+              <div class="link" onclick="go('locationsScreen')">Tümü</div>
+            </div>
+            <div class="grid" id="brandGrid"></div>
+          </div>
+
+          <div class="section">
+            <div class="feature-card" onclick="openDetail('Tenuta Aliotti', 'Montepulciano, Toscana’da konumlanan Wine & Art Resort deneyimi. Yurt dışı seyahat ve konaklama ayrıcalıkları için öne çıkarıldı.')">
+              <div class="ribbon">Yurt dışı rota</div>
+              <h2>Tenuta<br>Aliotti</h2>
+              <p>Şarap, sanat ve konaklamanın bir araya geldiği özel Toscana deneyimi. Üyelere özel rezervasyon önceliği.</p>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <div class="section-title">Öne Çıkanlar</div>
+              <div class="link" onclick="go('campaignsScreen')">Tümü</div>
+            </div>
+            <div class="carousel">
+              <div class="promo" onclick="openDetail('Montiano Torbalı Brunch', 'Montiano Torbalı’da hafta sonu brunch deneyimi, Gold ve üzeri üyeler için öncelikli rezervasyon avantajı ile sunulur.')">
+                <div class="promo-top"><span>Weekend<br>Brunch</span></div>
+                <div class="promo-body">
+                  <div class="promo-tag">Montiano Torbalı</div>
+                  <h3>Hafta sonu deneyimi</h3>
+                  <p>Yoga, brunch ve bağ atmosferi tek akışta birleşiyor.</p>
+                </div>
+              </div>
+              <div class="promo" onclick="openDetail('LA Mahzen Daveti', 'Lucien Arkas Bağları atmosferinde özel tadım ve mahzen deneyimi. Platinum ve Diamond üyeler için davet önceliği bulunur.')">
+                <div class="promo-top alt"><span>Vineyard<br>Evening</span></div>
+                <div class="promo-body">
+                  <div class="promo-tag">LA Mahzen</div>
+                  <h3>Bağda özel akşam</h3>
+                  <p>Sınırlı kontenjanlı deneyimlere erken erişim ayrıcalığı.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="qr-btn" onclick="go('qrScreen')">▦</div>
+      <nav class="bottom-nav">
+        <button class="active" onclick="go('homeScreen')">⌂<span>Ana Sayfa</span></button>
+        <button onclick="go('campaignsScreen')">✦<span>Kampanya</span></button>
+        <div class="center-gap"></div>
+        <button onclick="go('locationsScreen')">⌖<span>Lokasyon</span></button>
+        <button onclick="go('profileScreen')">◌<span>Profil</span></button>
+      </nav>
+    </section>
+
+    <section class="screen" id="tiersScreen">
+      <div class="statusbar"><span>08:59</span><span>LTE&nbsp;&nbsp;98</span></div>
+      <div class="scroll">
+        <div class="tiers-wrap theme-silver" id="tiersWrap">
+          <div class="tiers-hero" id="tiersHero">
+            <div class="header-simple scenic" style="background:transparent;color:#fff">
+              <button class="back" onclick="go('homeScreen')">←</button>
+              <div class="title-center" style="font-size:24px">Üyelik Türlerini Keşfet</div>
+              <div class="ghost"></div>
+            </div>
+
+            <div class="segmented" id="tierTabs">
+              <button class="segment active" onclick="setTier('silver', this)">Silver</button>
+              <button class="segment" onclick="setTier('gold', this)">Gold</button>
+              <button class="segment" onclick="setTier('platinum', this)">Platinum</button>
+              <button class="segment" onclick="setTier('diamond', this)">Diamond</button>
+            </div>
+
+            <div class="tier-panel">
+              <div class="tier-card">
+                <div class="tier-card-top">
+                  <div class="badge-hex" id="tierBadge">♕</div>
+                  <div class="tier-info" style="flex:1">
+                    <h3 id="tierName">Silver Kart</h3>
+                    <p id="tierRange">0 – 20.000 TL arası toplam harcama</p>
+                  </div>
+                </div>
+                <div class="tier-card-bottom">
+                  <div class="member">
+                    MERVE ARKAS
+                    <span class="id">1000070294</span>
+                  </div>
+                  <div class="mini-logo">
+                    <div class="line1">monreve</div>
+                    <div class="line2">club</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="benefit-list" id="benefitList"></div>
+        </div>
+      </div>
+      <div class="qr-btn" onclick="go('qrScreen')">▦</div>
+      <nav class="bottom-nav">
+        <button onclick="go('homeScreen')">⌂<span>Ana Sayfa</span></button>
+        <button onclick="go('campaignsScreen')">✦<span>Kampanya</span></button>
+        <div class="center-gap"></div>
+        <button onclick="go('locationsScreen')">⌖<span>Lokasyon</span></button>
+        <button class="active" onclick="go('profileScreen')">◌<span>Profil</span></button>
+      </nav>
+    </section>
+
+    <section class="screen" id="campaignsScreen">
+      <div class="scroll">
+        <div class="header-simple">
+          <button class="back" onclick="go('homeScreen')">‹</button>
+          <div class="title-center">Kampanyalar</div>
+          <div class="ghost"></div>
+        </div>
+        <div class="filters">
+          <div class="chip">Tümü</div>
+          <div class="chip">Otel</div>
+          <div class="chip">Restoran</div>
+          <div class="chip">Pastane</div>
+          <div class="chip">Yurt dışı</div>
+        </div>
+        <div class="list">
+          <div class="promo" onclick="openDetail('Diamond Karşılama', 'Diamond üyeler için Tenuta Aliotti rezervasyonlarında özel karşılama kurgusu ve öncelikli akış bulunur.')">
+            <div class="promo-top"><span>Diamond<br>Welcome</span></div>
+            <div class="promo-body">
+              <div class="promo-tag">Tenuta Aliotti</div>
+              <h3>Özel karşılama</h3>
+              <p>Yurt dışı rezervasyonlarında kişiselleştirilmiş deneyim başlangıcı.</p>
+            </div>
+          </div>
+          <div class="promo" onclick="openDetail('Monreve Patisserie', 'Monreve Patisserie ziyaretlerinde seçili ürünlerde ekstra puan ve dönemsel kampanya avantajı sunulur.')">
+            <div class="promo-top alt"><span>Patisserie<br>Moments</span></div>
+            <div class="promo-body">
+              <div class="promo-tag">Monreve Patisserie</div>
+              <h3>Tatlı bir mola</h3>
+              <p>Gold ve üzeri üyeler için seçili günlerde daha fazla puan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="qr-btn" onclick="go('qrScreen')">▦</div>
+      <nav class="bottom-nav">
+        <button onclick="go('homeScreen')">⌂<span>Ana Sayfa</span></button>
+        <button class="active" onclick="go('campaignsScreen')">✦<span>Kampanya</span></button>
+        <div class="center-gap"></div>
+        <button onclick="go('locationsScreen')">⌖<span>Lokasyon</span></button>
+        <button onclick="go('profileScreen')">◌<span>Profil</span></button>
+      </nav>
+    </section>
+
+    <section class="screen" id="locationsScreen">
+      <div class="scroll">
+        <div class="header-simple">
+          <button class="back" onclick="go('homeScreen')">‹</button>
+          <div class="title-center">Lokasyonlar</div>
+          <div class="ghost"></div>
+        </div>
+        <div class="filters">
+          <div class="chip">Tümü</div>
+          <div class="chip">Otel</div>
+          <div class="chip">Restoran</div>
+          <div class="chip">Pastane</div>
+          <div class="chip">Şarap</div>
+          <div class="chip">Travel</div>
+        </div>
+        <div class="list" id="locationList"></div>
+      </div>
+      <div class="qr-btn" onclick="go('qrScreen')">▦</div>
+      <nav class="bottom-nav">
+        <button onclick="go('homeScreen')">⌂<span>Ana Sayfa</span></button>
+        <button onclick="go('campaignsScreen')">✦<span>Kampanya</span></button>
+        <div class="center-gap"></div>
+        <button class="active" onclick="go('locationsScreen')">⌖<span>Lokasyon</span></button>
+        <button onclick="go('profileScreen')">◌<span>Profil</span></button>
+      </nav>
+    </section>
+
+    <section class="screen" id="profileScreen">
+      <div class="scroll">
+        <div class="profile-top">
+          <div class="brandhead">
+            <div class="logo"><span class="moon"></span>Monreve</div>
+            <button class="back" style="color:#fff;font-size:20px">✎</button>
+          </div>
+          <div class="row">
+            <div class="avatar">MA</div>
+            <div>
+              <div class="profile-name">Merve Arkas</div>
+              <div class="profile-sub">Gold üye</div>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><small>Toplam Puan</small><strong>24.500</strong></div>
+            <div class="stat"><small>Seviye</small><strong>Gold</strong></div>
+          </div>
+        </div>
+        <div class="menu">
+          <div class="menu-item" onclick="go('tiersScreen')"><span>Üyelik Kademeleri</span><span>→</span></div>
+          <div class="menu-item" onclick="go('locationsScreen')"><span>Marka ve Lokasyonlar</span><span>→</span></div>
+          <div class="menu-item" onclick="showToast('İletişim tercihleri sonraki fazda detaylandırılabilir.')"><span>İletişim Tercihlerim</span><span>→</span></div>
+          <div class="menu-item" onclick="showToast('SSS ekranı sonraki fazda detaylandırılabilir.')"><span>Sık Sorulan Sorular</span><span>→</span></div>
+        </div>
+      </div>
+      <div class="qr-btn" onclick="go('qrScreen')">▦</div>
+      <nav class="bottom-nav">
+        <button onclick="go('homeScreen')">⌂<span>Ana Sayfa</span></button>
+        <button onclick="go('campaignsScreen')">✦<span>Kampanya</span></button>
+        <div class="center-gap"></div>
+        <button onclick="go('locationsScreen')">⌖<span>Lokasyon</span></button>
+        <button class="active" onclick="go('profileScreen')">◌<span>Profil</span></button>
+      </nav>
+    </section>
+
+    <section class="screen qr-screen" id="qrScreen">
+      <button class="close-btn" onclick="go(lastScreen)">×</button>
+      <div class="qr-body">
+        <div class="eyebrow">Monreve Group Club</div>
+        <h1 style="max-width:none;font-size:36px">Üye QR Kodunuz</h1>
+        <div class="qr-box"><div class="qr-grid"></div></div>
+        <div class="pill" style="margin-top:24px">◆ Gold Üye</div>
+        <p style="max-width:270px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.72)">Puan kazanımı ve üyelik avantajlarının tanımlanması için QR kodunuzu ödeme sırasında gösterin.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="detailScreen">
+      <div class="scroll">
+        <div class="header-simple">
+          <button class="back" onclick="go(lastScreen)">‹</button>
+          <div class="title-center">Detay</div>
+          <div class="ghost"></div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-hero">
+            <div class="logo"><span class="moon"></span>Monreve</div>
+            <h2 id="detailTitle">Başlık</h2>
+            <p id="detailText">Açıklama</p>
+            <button class="primary" onclick="showToast('Rezervasyon aksiyonu prototipte örnek olarak yer alır.')">Rezervasyon Talebi</button>
+          </div>
+          <div class="note">Bu ekran; kampanya, marka ve lokasyon kartlarının detaylarına geçiş akışını göstermek için prototipte örnek olarak yer alır.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const brands = [
+      ['Monreve Alaçatı','☾'],['Les Bungalows','⌂'],['Montiano Alaçatı','◐'],['Montiano Mistral','◑'],['Montiano Torbalı','◒'],['LA Mahzen','◌'],['Monreve Brasserie','◍'],['Monreve Patisserie','✦'],['Monreve Patisserie Göztepe','✧'],['La Mahzen Shop','◇'],['Art Monreve Travel','✈'],['Tenuta Aliotti','◆']
+    ];
+
+    const locations = [
+      {name:'Tenuta Aliotti', desc:'Montepulciano, Toscana • İtalya', tags:['Wine & Art Resort','Yurt dışı'], featured:true},
+      {name:'Monreve Alaçatı', desc:'Alaçatı, Çeşme • İzmir', tags:['Butik Otel','Konaklama']},
+      {name:'Les Bungalows', desc:'Lucien Arkas Bağları • Torbalı', tags:['Vineyard Lodge','Konaklama']},
+      {name:'Montiano Alaçatı', desc:'Alaçatı, Çeşme • İzmir', tags:['İtalyan Restoran']},
+      {name:'Montiano Mistral', desc:'Mistral İzmir', tags:['İtalyan Restoran']},
+      {name:'Montiano Torbalı', desc:'Lucien Arkas Bağları • Torbalı', tags:['Brunch','Etkinlik']},
+      {name:'LA Mahzen', desc:'Lucien Arkas Bağları • Torbalı', tags:['Gastronomi','Bağ Deneyimi']},
+      {name:'Monreve Brasserie', desc:'İzmir', tags:['Şehir Brasserie']},
+      {name:'Monreve Patisserie', desc:'İzmir', tags:['Pastane']},
+      {name:'Monreve Patisserie Göztepe', desc:'Arkas Sanat Göztepe', tags:['Pastane','Sanat Rotası']},
+      {name:'La Mahzen Shop', desc:'Lucien Arkas Bağları • Torbalı', tags:['Retail']},
+      {name:'Art Monreve Travel', desc:'Deneyim ve seyahat rotaları', tags:['Travel']}
+    ];
+
+    const tierData = {
+      silver: {
+        theme:'theme-silver',
+        name:'Silver Kart',
+        range:'0 – 20.000 TL arası toplam harcama',
+        badge:'♕',
+        benefits:[
+          ['Başlangıcın Gücü', 'Monreve Group Club dünyasına giriş seviyesidir. Harcamalarınız bu kademede birikmeye başlar.'],
+          ['İşlem Başına Puan', 'Restoran, pastane ve deneyim harcamalarınızda puan kazanmaya başlarsınız.'],
+          ['Özel İndirimler ve Kampanyalar', 'Dönemsel avantajlar ve yeni kampanyalar size öncelikli olarak sunulur.'],
+          ['Takipte Kalın', 'Markalarımızdaki etkinlik, lansman ve deneyim duyurularından haberdar olursunuz.']
+        ]
+      },
+      gold: {
+        theme:'theme-gold',
+        name:'Gold Kart',
+        range:'20.000 – 50.000 TL arası toplam harcama',
+        badge:'✦',
+        benefits:[
+          ['Bir Adım Daha Yüksek', '20.000 TL ve üzeri toplam harcama ile Gold seviyesine geçilir; ayrıcalıklarınız görünür şekilde artar.'],
+          ['İşlem Başına Daha Fazla Puan', 'Seçili restoran ve pastane deneyimlerinde daha yüksek puan oranı ile ilerlersiniz.'],
+          ['Özel İndirimler ve Kişiselleştirilmiş Kampanyalar', 'Gold üyeler için daha rafine ve ilgi alanına göre şekillenen teklif akışları sunulur.'],
+          ['Öncelikli Rezervasyon', 'Yoğun dönemlerde belirli markalarda öncelikli talep oluşturma imkânı tanımlanır.']
+        ]
+      },
+      platinum: {
+        theme:'theme-platinum',
+        name:'Platinum Kart',
+        range:'50.000 – 125.000 TL arası toplam harcama',
+        badge:'⬢',
+        benefits:[
+          ['Zirveye Giden Yolda', '50.000 TL ve üzeri toplam harcama ile Platinum seviyesine geçersiniz. Deneyim odaklı avantajlar genişler.'],
+          ['Artırılmış Puan Kazanımı', 'Yüksek frekanslı harcamalarda daha güçlü puan geri dönüşü sağlanır.'],
+          ['Size Özel Deneyimler', 'Bağ, gastronomi ve seçili etkinliklerde Platinum üyeler için özel erişim fırsatları oluşur.'],
+          ['Özel Davetler', 'Sınırlı kontenjanlı davet ve deneyimlerde öncelik tanınır.']
+        ]
+      },
+      diamond: {
+        theme:'theme-diamond',
+        name:'Diamond Kart',
+        range:'125.000 TL ve üzeri toplam harcama',
+        badge:'◆',
+        benefits:[
+          ['En Üst Düzey Ayrıcalıklar', '125.000 TL ve üzeri toplam harcama ile Diamond seviyesine ulaşılır. Monreve Group’un en yüksek ayrıcalık katmanıdır.'],
+          ['Maksimum Puan ve Öncelik', 'Puan kazanımı, erken erişim ve öncelik avantajları en üst düzeyde tanımlanır.'],
+          ['Tüm Avantajlar Sizin İçin', 'Kampanyalar, özel indirimler ve seçili deneyimlerde kişiselleştirilmiş ayrıcalıklar sunulur.'],
+          ['Lifestyle Concierge', 'Seçili marka ve destinasyonlarda daha ayrıcalıklı rezervasyon ve deneyim desteği sağlanır.']
+        ]
+      }
+    };
+
+    let lastScreen = 'homeScreen';
+
+    function go(screenId){
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      if(screenId !== 'qrScreen' && screenId !== 'detailScreen') lastScreen = screenId;
+    }
+
+    function showToast(text){
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function openDetail(title, text){
+      document.getElementById('detailTitle').textContent = title;
+      document.getElementById('detailText').textContent = text;
+      go('detailScreen');
+    }
+
+    function setTier(key, btn){
+      document.querySelectorAll('.segment').forEach(el => el.classList.remove('active'));
+      if(btn) btn.classList.add('active');
+      const data = tierData[key];
+      const wrap = document.getElementById('tiersWrap');
+      wrap.className = 'tiers-wrap ' + data.theme;
+      document.getElementById('tierName').textContent = data.name;
+      document.getElementById('tierRange').textContent = data.range;
+      document.getElementById('tierBadge').textContent = data.badge;
+      const icons = ['♕','◉','%','◷'];
+      document.getElementById('benefitList').innerHTML = data.benefits.map((item, index) => `
+        <div class="benefit-item">
+          <div class="benefit-icon">${icons[index] || '✦'}</div>
+          <div class="benefit-text">
+            <h4>${item[0]}</h4>
+            <p>${item[1]}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBrands(){
+      document.getElementById('brandGrid').innerHTML = brands.map(([name, icon]) => `
+        <div class="tile" onclick="openDetail('${name}', '${name} markası Monreve Group ekosistemi içinde ayrıcalıklı bir deneyim noktasıdır.')">
+          <div class="icon">${icon}</div>
+          <div class="name">${name}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderLocations(){
+      document.getElementById('locationList').innerHTML = locations.map(loc => `
+        <div class="list-card ${loc.featured ? 'featured' : ''}" onclick="openDetail('${loc.name}', '${loc.desc}')">
+          <div class="list-ico">⌖</div>
+          <div>
+            <h3>${loc.name}</h3>
+            <p>${loc.desc}</p>
+            <div class="tags">${loc.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderBrands();
+    renderLocations();
+    setTier('silver', document.querySelector('.segment'));
+  </script>
+</body>
+</html>
